@@ -66,6 +66,16 @@ class GoProIntr(CameraIntr):
     width: int = 3840
     height: int = 2160
 
+@dataclass
+class SamsungIntr(CameraIntr):
+    name: str = "samsung_1080p"
+    fx: float = 1137.0 * (1920/1280)  # Scale from iPhone proportionally
+    fy: float = 1137.0 * (1080/720)   # Scale from iPhone proportionally
+    cx: float = 1920.0 / 2
+    cy: float = 1080.0 / 2
+    width: int = 1920
+    height: int = 1080
+
 
 def get_ns_camera_at_origin(
     cam_intr: Optional[CameraIntr] = None,

@@ -34,6 +34,8 @@ from rsrd.motion.atap_loss import ATAPConfig
 from rsrd.extras.cam_helpers import (
     CameraIntr,
     IPhoneIntr,
+    GoProIntr,
+    SamsungIntr,
     get_ns_camera_at_origin,
     get_vid_frame,
 )
@@ -47,7 +49,7 @@ def main(
     is_obj_jointed: Optional[bool] = None,
     dig_config_path: Optional[Path] = None,
     video_path: Optional[Path] = None,
-    camera_intr_type: CameraIntr = IPhoneIntr(),
+    camera_intr_type: CameraIntr = SamsungIntr(), #IPhoneIntr(),
     save_hand: bool = True,
 ):
     """Track objects in video using RSRD.
